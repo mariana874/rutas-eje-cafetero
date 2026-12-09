@@ -9,3 +9,11 @@
 3. Si Bootstrap se carga después de mi hoja, sus reglas de igual especificidad pueden reemplazar las mías. Dejé `estilos.css` al final para que prevalezcan las personalizaciones.
 
 [Variables CSS de Bootstrap](https://getbootstrap.com/docs/5.3/customize/css-variables/) · [Variables de botones](https://getbootstrap.com/docs/5.3/components/buttons/#variables)
+
+## Issue #2 · G2 Componentes
+
+1. Bootstrap usa `data-bs-target="#menu"` para encontrar el elemento con `id="menu"` y alternar su estado al pulsar el botón.
+2. El valor de `aria-expanded` pasa a `true` cuando el menú se abre y a `false` cuando se cierra. Así el lector de pantalla puede comunicar el estado del menú.
+3. El texto visible puede ser «Café», pero el atributo debe ser `data-tipo="cafe"`: el filtro compara ese valor con el tipo guardado en los datos.
+
+[Navbar de Bootstrap](https://getbootstrap.com/docs/5.3/components/navbar/#responsive-behaviors) · [MDN: aria-pressed](https://developer.mozilla.org/es/docs/Web/Accessibility/ARIA/Attributes/aria-pressed)
