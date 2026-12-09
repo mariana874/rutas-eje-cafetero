@@ -30,3 +30,11 @@
 Si asigno el arreglo de tarjetas directamente a `innerHTML`, se convierte en texto con comas. `join('')` pega las tarjetas sin separadores. Las comillas invertidas permiten escribir la plantilla en varias líneas y `${ruta.nombre}` inserta el nombre de la ruta en su lugar.
 
 [MDN: map()](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/map) · [MDN: join()](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/join)
+
+## Issue #4 · G4 Filtros y eventos
+
+1. El filtro de café devuelve dos rutas y el arreglo original conserva sus once elementos. `filter()` crea un arreglo con las coincidencias.
+2. Al pulsar Cultura, el evento `click` guarda `cultura` en `estado.tipo` y actualiza el estado de los botones. Luego `aplicarFiltros()` llama a `filtrarPorTipo()`, combina el resultado con la búsqueda y pasa la lista a `pintarRutas()`.
+3. El evento `input` actualiza la lista mientras escribo. En un campo de texto, `change` normalmente se dispara al confirmar la edición, por ejemplo al salir del campo con Tab.
+
+[MDN: filter()](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) · [MDN: input](https://developer.mozilla.org/es/docs/Web/API/Element/input_event)

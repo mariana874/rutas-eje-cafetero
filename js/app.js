@@ -46,7 +46,7 @@ function normalizar(texto) {
 }
 
 /* ============================================================
- * TODO G3.1 · crearCard(ruta) -> string con el HTML de UNA tarjeta
+ * crearCard(ruta) -> string con el HTML de UNA tarjeta
  *
  * REPASO: Objetos
  *    ruta es un objeto: ruta.nombre -> 'Valle de Cocora', ruta.precio -> 25000
@@ -87,7 +87,7 @@ function crearCard(ruta) {
 }
 
 /* ============================================================
- * TODO G3.2 · pintarRutas(lista, contenedor, mensaje)
+ * pintarRutas(lista, contenedor, mensaje)
  *
  * REPASO: map() transforma CADA elemento y devuelve un arreglo nuevo
  *    [1, 2, 3].map((n) => n * 2)          // [2, 4, 6]
@@ -117,7 +117,7 @@ function pintarRutas(lista, contenedor, mensaje) {
 }
 
 /* ============================================================
- * TODO G4.1 · filtrarPorTipo(lista, tipo) -> nuevo arreglo
+ * filtrarPorTipo(lista, tipo) -> nuevo arreglo
  *
  * REPASO: Funciones flecha
  *    function esPar(n) { return n % 2 === 0; }
@@ -135,11 +135,12 @@ function pintarRutas(lista, contenedor, mensaje) {
  *   - Si no -> solo las rutas cuyo ruta.tipo sea igual a tipo.
  * ============================================================ */
 function filtrarPorTipo(lista, tipo) {
-  // TODO: implementar
+  if (tipo === 'todos') return [...lista];
+  return lista.filter((ruta) => ruta.tipo === tipo);
 }
 
 /* ============================================================
- * TODO G4.2 · buscarPorTexto(lista, texto) -> nuevo arreglo
+ * buscarPorTexto(lista, texto) -> nuevo arreglo
  *
  * REPASO: includes() y el operador || (o)
  *    'pereira'.includes('rei')             // true
@@ -154,7 +155,12 @@ function filtrarPorTipo(lista, tipo) {
  *   - Si no -> las rutas cuyo nombre O municipio (normalizados) incluyan el texto.
  * ============================================================ */
 function buscarPorTexto(lista, texto) {
-  // TODO: implementar
+  const busqueda = normalizar(texto);
+  if (busqueda === '') return [...lista];
+  return lista.filter((ruta) =>
+    normalizar(ruta.nombre).includes(busqueda) ||
+    normalizar(ruta.municipio).includes(busqueda)
+  );
 }
 
 /* ============================================================
@@ -167,22 +173,20 @@ function ordenarRutas(lista, criterio) {
 }
 
 /* ============================================================
- * Estado de la interfaz + aplicarFiltros()  (ya resuelto)
+ * Estado de la interfaz + aplicarFiltros()
  * El estado guarda qué eligió la persona. Cada evento cambia el
  * estado y vuelve a pintar todo desde los DATOS.
  * ============================================================ */
 const estado = { tipo: 'todos', texto: '' };
 
 function aplicarFiltros() {
-  // ?? rutas -> mientras una función no esté implementada (devuelve undefined), se usan todas las rutas
-  let resultado = filtrarPorTipo(rutas, estado.tipo) ?? rutas;
-  resultado = buscarPorTexto(resultado, estado.texto) ?? resultado;
-  // RETO: aquí también se aplica ordenarRutas(resultado, estado.orden)
+  const porTipo = filtrarPorTipo(rutas, estado.tipo);
+  const resultado = buscarPorTexto(porTipo, estado.texto);
   pintarRutas(resultado, document.querySelector('#lista-rutas'), document.querySelector('#resultado'));
 }
 
 /* ============================================================
- * TODO G4.3 · iniciar() - conecta los EVENTOS
+ * iniciar() - conecta los EVENTOS
  *
  * REPASO: Eventos
  *    elemento.addEventListener('click', () => { … });   // al hacer clic
@@ -212,9 +216,23 @@ function aplicarFiltros() {
 function iniciar() {
   const botones = document.querySelectorAll('[data-tipo]');
 
-  // TODO G4.3 - paso 1: eventos 'click' de los botones
+  botones.forEach((boton) => {
+    boton.addEventListener('click', () => {
+      estado.tipo = boton.dataset.tipo;
+      botones.forEach((filtro) => {
+        const activo = filtro === boton;
+        filtro.classList.toggle('active', activo);
+        filtro.setAttribute('aria-pressed', String(activo));
+      });
+      aplicarFiltros();
+    });
+  });
 
-  // TODO G4.3 - paso 2: evento 'input' del buscador
+  const buscador = document.querySelector('#buscador');
+  buscador.addEventListener('input', (evento) => {
+    estado.texto = evento.target.value;
+    aplicarFiltros();
+  });
 
   aplicarFiltros(); // pinta todas las rutas al cargar
 }
