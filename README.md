@@ -42,3 +42,5 @@ img/              ilustraciones
 
 ## Ordenamiento
 El selector permite ordenar por nombre, precio o duración, combinando la opción elegida con los filtros y la búsqueda. Se usa una copia del arreglo para no modificar los datos originales.
+
+Con `node --test` se ejecutan las 40 pruebas guiadas y las 6 pruebas del reto.
