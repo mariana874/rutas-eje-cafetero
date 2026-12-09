@@ -17,3 +17,16 @@
 3. El texto visible puede ser «Café», pero el atributo debe ser `data-tipo="cafe"`: el filtro compara ese valor con el tipo guardado en los datos.
 
 [Navbar de Bootstrap](https://getbootstrap.com/docs/5.3/components/navbar/#responsive-behaviors) · [MDN: aria-pressed](https://developer.mozilla.org/es/docs/Web/Accessibility/ARIA/Attributes/aria-pressed)
+
+## Issue #3 · G3 Datos → tarjetas
+
+| Expresión | Predicción | Resultado |
+|---|---|---|
+| Multiplicar `[1, 2, 3]` por 10 con `map()` | `[10, 20, 30]` | `[10, 20, 30]` |
+| Unir `['a', 'b', 'c']` con `join('')` | `abc` | `abc` |
+| Unir las mismas letras con `join(' - ')` | `a - b - c` | `a - b - c` |
+| Obtener los nombres con `rutas.map((r) => r.nombre).length` | `11` | `11` |
+
+Si asigno el arreglo de tarjetas directamente a `innerHTML`, se convierte en texto con comas. `join('')` pega las tarjetas sin separadores. Las comillas invertidas permiten escribir la plantilla en varias líneas y `${ruta.nombre}` inserta el nombre de la ruta en su lugar.
+
+[MDN: map()](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/map) · [MDN: join()](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/join)
