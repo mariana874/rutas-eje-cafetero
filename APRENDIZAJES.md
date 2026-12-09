@@ -38,3 +38,11 @@ Si asigno el arreglo de tarjetas directamente a `innerHTML`, se convierte en tex
 3. El evento `input` actualiza la lista mientras escribo. En un campo de texto, `change` normalmente se dispara al confirmar la edición, por ejemplo al salir del campo con Tab.
 
 [MDN: filter()](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) · [MDN: input](https://developer.mozilla.org/es/docs/Web/API/Element/input_event)
+
+## Reto · Ordenar rutas
+
+1. Copio el arreglo con `[...lista]` antes de ordenar porque `sort()` cambia el orden del arreglo que recibe. La prueba de inmutabilidad guarda los identificadores, llama a la función y comprueba que el arreglo original siga en el mismo orden.
+2. En `a.precio - b.precio`, un resultado negativo deja a `a` primero, cero indica un empate y un resultado positivo deja a `b` primero.
+3. La prueba de precios comprueba que las rutas gratuitas queden al inicio y que cada precio sea igual o mayor que el anterior. Fallaría si se invierte la resta del comparador.
+
+[MDN: sort()](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) · [MDN: localeCompare()](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare)
